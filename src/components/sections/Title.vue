@@ -7,13 +7,11 @@ const title = 'Progressive 4D Gaussian Splatting for Dynamic Scene Rendering'
 const title_color = '#000000'
 const btn_color = '#444444'
 
-// 顶部录用提示（可按实际录用会议/日期修改）
-const news = '🔥 This paper has been accepted by AAAI 2027.'
+// 顶部录用提示（先留空隐藏，后续公开时填写即可自动显示）
+const news = ''
 
-// 强调信息（可按需修改，如 Poster / Oral / Highlight）
-const emphases = [
-  '🎉 [AAAI 2027]',
-]
+// 强调信息（先留空隐藏，后续公开时填写即可自动显示）
+const emphases: string[] = []
 
 // 作者名单（与论文正文第一页完全一致）
 const authors = [
@@ -53,9 +51,9 @@ const buttons = [
     component: Notebook,
   },
   {
-    disabled: true,
-    name: 'Code (Coming soon)',
-    link: 'https://github.com/your-username/Prog4DGS',
+    disabled: false,
+    name: 'Code',
+    link: 'https://github.com/qimo466-glitch/Prog4DGS',
     component: Files,
   },
 ]
@@ -63,8 +61,8 @@ const buttons = [
 
 <template>
   <div>
-    <!-- 最新消息提示 -->
-    <el-row justify="center">
+    <!-- 最新消息提示（news 为空时自动隐藏） -->
+    <el-row v-if="news" justify="center">
       <el-col :span="24">
         <el-alert :title="news" type="success" :closable="false" />
       </el-col>
