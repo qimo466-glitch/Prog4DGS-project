@@ -110,7 +110,7 @@ const navLinks = [
     <div v-if="viewMode === 'pdf'" class="pdf-section">
       <div class="container">
         <div class="pdf-toolbar">
-          <span>Viewing original compiled <code>Appendix.pdf</code> (11 pages).</span>
+          <span>Viewing original compiled <code>Appendix.pdf</code>.</span>
           <div class="pdf-toolbar-btns">
             <a href="./docs/appendix.pdf" target="_blank" rel="noopener">
               <el-button size="small" plain>Open in New Tab</el-button>
