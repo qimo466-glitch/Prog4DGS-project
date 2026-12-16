@@ -16,19 +16,8 @@ export const addresses = [
   { flag: '4', name: 'Pengcheng Laboratory' },
 ]
 
+// Table 1: Main results on N3DV
 export const table1N3DV = [
-  { method: 'Ours + 3D-4DGS (Level 0)', psnr: '30.39', ssim: '0.927', lpips: '0.123', size: '9.2', fps: '242', ours: true },
-  { method: 'Ours + 3D-4DGS (Level 2)', psnr: '32.13', ssim: '0.945', lpips: '0.098', size: '15.3', fps: '221', ours: true },
-  { method: 'Ours + 3D-4DGS (Level 7)', psnr: '32.26', ssim: '0.947', lpips: '0.095', size: '30.7', fps: '191', ours: true },
-  { method: 'Ours + Real-4DGS (Level 0)', psnr: '29.09', ssim: '0.916', lpips: '0.105', size: '9.6', fps: '1220', ours: true },
-  { method: 'Ours + Real-4DGS (Level 2)', psnr: '31.51', ssim: '0.945', lpips: '0.068', size: '14.2', fps: '1094', ours: true },
-  { method: 'Ours + Real-4DGS (Level 7)', psnr: '32.85', ssim: '0.957', lpips: '0.049', size: '53.1', fps: '250', ours: true },
-  { method: 'Ours + Ex4DGS (Level 0)', psnr: '28.71', ssim: '0.918', lpips: '0.138', size: '5.1', fps: '100', ours: true },
-  { method: 'Ours + Ex4DGS (Level 2)', psnr: '31.70', ssim: '0.944', lpips: '0.101', size: '10.4', fps: '70', ours: true },
-  { method: 'Ours + Ex4DGS (Level 7)', psnr: '32.02', ssim: '0.949', lpips: '0.092', size: '34.9', fps: '43', ours: true },
-  { method: '3D-4DGS', psnr: '32.25', ssim: '0.946', lpips: '0.096', size: '748.9', fps: '208' },
-  { method: 'Real-4DGS', psnr: '32.94', ssim: '0.957', lpips: '0.048', size: '3750.0', fps: '114' },
-  { method: 'Ex4DGS', psnr: '31.98', ssim: '0.946', lpips: '0.095', size: '395.4', fps: '48' },
   { method: '4DGaussian', psnr: '31.15', ssim: '0.968', lpips: '0.049', size: '90.0', fps: '30' },
   { method: '4D-rotor', psnr: '31.62', ssim: '0.940', lpips: '0.140', size: '434.9', fps: '277' },
   { method: 'STG', psnr: '32.05', ssim: '0.946', lpips: '0.044', size: '200.0', fps: '140' },
@@ -42,155 +31,146 @@ export const table1N3DV = [
   { method: '4DGCPro', psnr: '31.64', ssim: '0.944', lpips: '–', size: '192.0', fps: '–' },
   { method: '4D Scaffold', psnr: '32.03', ssim: '0.947', lpips: '0.041', size: '149.0', fps: '130' },
   { method: 'StreamSTGS', psnr: '32.30', ssim: '0.943', lpips: '–', size: '50.9', fps: '100' },
+  { method: '3D-4DGS', psnr: '32.25', ssim: '0.946', lpips: '0.096', size: '748.9', fps: '208' },
+  { method: 'Real-4DGS', psnr: '32.94', ssim: '0.957', lpips: '0.048', size: '3750.0', fps: '114' },
+  { method: 'Ex4DGS', psnr: '31.98', ssim: '0.946', lpips: '0.095', size: '395.4', fps: '48' },
+  { method: 'Our + 3D-4DGS (Level 0)', psnr: '30.39', ssim: '0.927', lpips: '0.123', size: '9.2', fps: '242', ours: true },
+  { method: 'Our + 3D-4DGS (Level 2)', psnr: '32.13', ssim: '0.945', lpips: '0.098', size: '15.3', fps: '221', ours: true },
+  { method: 'Our + 3D-4DGS (Level 7)', psnr: '32.26', ssim: '0.947', lpips: '0.095', size: '30.7', fps: '191', ours: true },
+  { method: 'Our + Real-4DGS (Level 0)', psnr: '29.09', ssim: '0.916', lpips: '0.105', size: '9.6', fps: '1220', ours: true },
+  { method: 'Our + Real-4DGS (Level 2)', psnr: '31.51', ssim: '0.945', lpips: '0.068', size: '14.2', fps: '1094', ours: true },
+  { method: 'Our + Real-4DGS (Level 7)', psnr: '32.85', ssim: '0.957', lpips: '0.049', size: '53.1', fps: '250', ours: true },
+  { method: 'Our + Ex4DGS (Level 0)', psnr: '28.71', ssim: '0.918', lpips: '0.138', size: '5.1', fps: '100', ours: true },
+  { method: 'Our + Ex4DGS (Level 2)', psnr: '31.70', ssim: '0.944', lpips: '0.101', size: '10.4', fps: '70', ours: true },
+  { method: 'Our + Ex4DGS (Level 7)', psnr: '32.02', ssim: '0.949', lpips: '0.092', size: '34.9', fps: '43', ours: true },
 ]
 
-export const table2MeetRoom = [
-  { method: 'Ours + 3D-4DGS (Level 0)', psnr: '26.82', ssim: '0.901', size: '5.8', fps: '282', ours: true },
-  { method: 'Ours + 3D-4DGS (Level 2)', psnr: '27.85', ssim: '0.915', size: '9.8', fps: '267', ours: true },
-  { method: 'Ours + 3D-4DGS (Level 7)', psnr: '27.88', ssim: '0.916', size: '20.2', fps: '224', ours: true },
-  { method: 'Ours + Real-4DGS (Level 0)', psnr: '27.07', ssim: '0.912', size: '23.2', fps: '1570', ours: true },
-  { method: 'Ours + Real-4DGS (Level 2)', psnr: '28.25', ssim: '0.927', size: '36.0', fps: '1079', ours: true },
-  { method: 'Ours + Real-4DGS (Level 7)', psnr: '28.38', ssim: '0.928', size: '93.4', fps: '122', ours: true },
-  { method: 'Ours + Ex4DGS (Level 0)', psnr: '25.94', ssim: '0.886', size: '3.0', fps: '134', ours: true },
-  { method: 'Ours + Ex4DGS (Level 2)', psnr: '27.43', ssim: '0.905', size: '6.0', fps: '95', ours: true },
-  { method: 'Ours + Ex4DGS (Level 7)', psnr: '27.63', ssim: '0.910', size: '19.5', fps: '55', ours: true },
-  { method: '3D-4DGS', psnr: '27.68', ssim: '0.915', size: '543.9', fps: '210' },
-  { method: 'Real-4DGS', psnr: '28.30', ssim: '0.928', size: '12310.0', fps: '45' },
-  { method: 'Ex4DGS', psnr: '27.37', ssim: '0.906', size: '237.2', fps: '–' },
+// Table 2: Main results on 40-second flame_salmon
+export const table2LongSeq = [
+  { method: 'E-NeRF', psnr: '23.48', ssim: '0.890', lpips: '0.260', size: '830.0', fps: '5' },
+  { method: 'TGH', psnr: '29.44', ssim: '0.945', lpips: '0.214', size: '90.0', fps: '550' },
+  { method: '3D-4DGS', psnr: '29.00', ssim: '0.915', lpips: '0.121', size: '2764.8', fps: '118' },
+  { method: 'Our + 3D-4DGS (Level 0)', psnr: '27.73', ssim: '0.891', lpips: '0.153', size: '37.5', fps: '235', ours: true },
+  { method: 'Our + 3D-4DGS (Level 2)', psnr: '29.09', ssim: '0.914', lpips: '0.124', size: '61.4', fps: '208', ours: true },
+  { method: 'Our + 3D-4DGS (Level 7)', psnr: '29.19', ssim: '0.916', lpips: '0.121', size: '128.4', fps: '123', ours: true },
+]
+
+// Table 3: Main results on MeetRoom
+export const table3MeetRoom = [
   { method: '3DGStream', psnr: '26.41', ssim: '0.900', size: '1203.5', fps: '121' },
   { method: 'HiCoM', psnr: '26.69', ssim: '0.900', size: '1621.6', fps: '275' },
   { method: '4DGC', psnr: '27.11', ssim: '0.910', size: '350.4', fps: '110' },
   { method: 'iFVC', psnr: '27.28', ssim: '0.910', size: '49.5', fps: '18' },
   { method: 'StreamSTGS', psnr: '27.41', ssim: '0.920', size: '41.6', fps: '126' },
+  { method: '3D-4DGS', psnr: '27.68', ssim: '0.915', size: '543.9', fps: '210' },
+  { method: 'Real-4DGS', psnr: '28.30', ssim: '0.928', size: '12310.0', fps: '45' },
+  { method: 'Ex4DGS', psnr: '27.37', ssim: '0.906', size: '237.2', fps: '–' },
+  { method: 'Our + 3D-4DGS (Level 0)', psnr: '26.82', ssim: '0.901', size: '5.8', fps: '282', ours: true },
+  { method: 'Our + 3D-4DGS (Level 2)', psnr: '27.85', ssim: '0.915', size: '9.8', fps: '267', ours: true },
+  { method: 'Our + 3D-4DGS (Level 7)', psnr: '27.88', ssim: '0.916', size: '20.2', fps: '224', ours: true },
+  { method: 'Our + Real-4DGS (Level 0)', psnr: '27.07', ssim: '0.912', size: '23.2', fps: '1570', ours: true },
+  { method: 'Our + Real-4DGS (Level 2)', psnr: '28.25', ssim: '0.927', size: '36.0', fps: '1079', ours: true },
+  { method: 'Our + Real-4DGS (Level 7)', psnr: '28.38', ssim: '0.928', size: '93.4', fps: '122', ours: true },
+  { method: 'Our + Ex4DGS (Level 0)', psnr: '25.94', ssim: '0.886', size: '3.0', fps: '134', ours: true },
+  { method: 'Our + Ex4DGS (Level 2)', psnr: '27.43', ssim: '0.905', size: '6.0', fps: '95', ours: true },
+  { method: 'Our + Ex4DGS (Level 7)', psnr: '27.63', ssim: '0.910', size: '19.5', fps: '55', ours: true },
 ]
 
-export const table3DNeRF = [
-  { method: 'Ours + Real-4DGS (Level 0)', psnr: '28.77', ssim: '0.953', lpips: '0.050', size: '2.2', fps: '1358', ours: true },
-  { method: 'Ours + Real-4DGS (Level 2)', psnr: '33.39', ssim: '0.971', lpips: '0.030', size: '3.6', fps: '1408', ours: true },
-  { method: 'Ours + Real-4DGS (Level 7)', psnr: '34.09', ssim: '0.973', lpips: '0.028', size: '8.7', fps: '1155', ours: true },
-  { method: 'Real-4DGS', psnr: '34.08', ssim: '0.972', lpips: '0.029', size: '350.0', fps: '239' },
+// Table 4: Main results on D-NeRF
+export const table4DNeRF = [
   { method: '4D-rotor', psnr: '34.26', ssim: '0.970', lpips: '0.030', size: '111.8', fps: '1258' },
   { method: '4DGaussian', psnr: '34.05', ssim: '0.980', lpips: '0.020', size: '18.0', fps: '82' },
   { method: 'C.D.3DGS', psnr: '32.19', ssim: '–', lpips: '0.040', size: '159.0', fps: '150' },
   { method: '7DGS w/o AGR', psnr: '33.26', ssim: '0.969', lpips: '0.037', size: '–', fps: '378' },
   { method: '7DGS full', psnr: '34.34', ssim: '0.972', lpips: '0.032', size: '–', fps: '194' },
   { method: 'Light4GS', psnr: '32.99', ssim: '0.980', lpips: '0.020', size: '3.7', fps: '84' },
+  { method: 'Real-4DGS', psnr: '34.08', ssim: '0.972', lpips: '0.029', size: '350.0', fps: '239' },
+  { method: 'Our + Real-4DGS (Level 0)', psnr: '28.77', ssim: '0.953', lpips: '0.050', size: '2.2', fps: '1358', ours: true },
+  { method: 'Our + Real-4DGS (Level 2)', psnr: '33.39', ssim: '0.971', lpips: '0.030', size: '3.6', fps: '1408', ours: true },
+  { method: 'Our + Real-4DGS (Level 7)', psnr: '34.09', ssim: '0.973', lpips: '0.028', size: '8.7', fps: '1155', ours: true },
 ]
 
-export const table4LongSeq = [
-  { method: 'Ours + 3D-4DGS (Level 0)', psnr: '27.73', ssim: '0.891', lpips: '0.153', size: '37.5', fps: '235', ours: true },
-  { method: 'Ours + 3D-4DGS (Level 2)', psnr: '29.09', ssim: '0.914', lpips: '0.124', size: '61.4', fps: '208', ours: true },
-  { method: 'Ours + 3D-4DGS (Level 7)', psnr: '29.19', ssim: '0.916', lpips: '0.121', size: '128.4', fps: '123', ours: true },
-  { method: 'E-NeRF', psnr: '23.48', ssim: '0.890', lpips: '0.260', size: '830.0', fps: '5' },
-  { method: '3D-4DGS', psnr: '29.00', ssim: '0.915', lpips: '0.121', size: '2764.8', fps: '118' },
-  { method: 'TGH', psnr: '29.44', ssim: '0.945', lpips: '0.214', size: '90.0', fps: '550' },
+// Table 5: Comparison with 4DGCPro on N3DV
+export const table5Vs4DGCPro = [
+  { method: '4DGCPro', config: 'Low', startup: '1.1', mbf: '0.21', total: '63.0', psnr: '30.68' },
+  { method: '4DGCPro', config: 'Mid', startup: '2.3', mbf: '0.43', total: '129.0', psnr: '31.14' },
+  { method: '4DGCPro', config: 'High', startup: '3.4', mbf: '0.64', total: '192.0', psnr: '31.64' },
+  { method: 'Prog4DGS', config: '3D-4DGS', startup: '9.2', mbf: '0.10', total: '30.7', psnr: '32.26', ours: true },
+  { method: 'Prog4DGS', config: 'Ex4DGS', startup: '5.1', mbf: '0.12', total: '34.9', psnr: '32.02', ours: true },
+  { method: 'Prog4DGS', config: 'Real-4DGS', startup: '9.6', mbf: '0.18', total: '53.1', psnr: '32.85', ours: true },
 ]
 
-export const table5Radius = [
-  { level: 'Level 0', v0: '30.30', v1: '30.37', v2: '30.41', v3: '30.41', v4: '30.40' },
-  { level: 'Level 1', v0: '31.72', v1: '31.75', v2: '31.73', v3: '31.79', v4: '31.76' },
-  { level: 'Level 2', v0: '32.15', v1: '32.15', v2: '32.15', v3: '32.17', v4: '32.13' },
-  { level: 'Level 3', v0: '32.26', v1: '32.24', v2: '32.23', v3: '32.27', v4: '32.24' },
-  { level: 'Level 4', v0: '32.29', v1: '32.27', v2: '32.27', v3: '32.29', v4: '32.27' },
-  { level: 'Level 5', v0: '32.30', v1: '32.28', v2: '32.27', v3: '32.30', v4: '32.28' },
-  { level: 'Level 6', v0: '32.30', v1: '32.29', v2: '32.28', v3: '32.31', v4: '32.28' },
-  { level: 'Level 7', v0: '32.30', v1: '32.29', v2: '32.28', v3: '32.31', v4: '32.28' },
+// Table 6: Per-stage runtime breakdown on N3DV using 3D-4DGS
+export const table6Runtime = [
+  { stage: 'Layering', runtime: '14.5', share: '22.26' },
+  { stage: 'Distillation', runtime: '49.9', share: '76.86' },
+  { stage: 'Compression', runtime: '0.6', share: '0.88' },
+  { stage: 'Total', runtime: '65.0', share: '100.00', ours: true },
 ]
 
-export const table5Opacity = [
-  { level: 'Level 0', v0: '30.21', v1: '30.36', v2: '30.36', v3: '30.41', v4: '30.40' },
-  { level: 'Level 1', v0: '31.65', v1: '31.72', v2: '31.72', v3: '31.79', v4: '31.78' },
-  { level: 'Level 2', v0: '32.09', v1: '32.13', v2: '32.13', v3: '32.17', v4: '32.16' },
-  { level: 'Level 3', v0: '32.21', v1: '32.24', v2: '32.23', v3: '32.27', v4: '32.25' },
-  { level: 'Level 4', v0: '32.24', v1: '32.27', v2: '32.26', v3: '32.29', v4: '32.29' },
-  { level: 'Level 5', v0: '32.25', v1: '32.28', v2: '32.26', v3: '32.30', v4: '32.29' },
-  { level: 'Level 6', v0: '32.25', v1: '32.28', v2: '32.27', v3: '32.31', v4: '32.30' },
-  { level: 'Level 7', v0: '32.25', v1: '32.28', v2: '32.27', v3: '32.31', v4: '32.30' },
+// Table 7: Sensitivity analysis of rendering-aware factor weights
+export const table7Radius = [
+  { level: '0', v0: '30.30', v1: '30.37', v2: '30.41', v3: '30.41', v4: '30.40' },
+  { level: '1', v0: '31.72', v1: '31.75', v2: '31.73', v3: '31.79', v4: '31.76' },
+  { level: '2', v0: '32.15', v1: '32.15', v2: '32.15', v3: '32.17', v4: '32.13' },
+  { level: '3', v0: '32.26', v1: '32.24', v2: '32.23', v3: '32.27', v4: '32.24' },
+  { level: '4', v0: '32.29', v1: '32.27', v2: '32.27', v3: '32.29', v4: '32.27' },
+  { level: '5', v0: '32.30', v1: '32.28', v2: '32.27', v3: '32.30', v4: '32.28' },
+  { level: '6', v0: '32.30', v1: '32.29', v2: '32.28', v3: '32.31', v4: '32.28' },
+  { level: '7', v0: '32.30', v1: '32.29', v2: '32.28', v3: '32.31', v4: '32.28' },
 ]
 
-export const table5Visibility = [
-  { level: 'Level 0', v0: '30.31', v1: '30.40', v2: '30.41', v3: '30.20', v4: '29.99' },
-  { level: 'Level 1', v0: '31.77', v1: '31.78', v2: '31.79', v3: '31.65', v4: '31.46' },
-  { level: 'Level 2', v0: '32.18', v1: '32.17', v2: '32.17', v3: '32.08', v4: '31.99' },
-  { level: 'Level 3', v0: '32.27', v1: '32.27', v2: '32.27', v3: '32.22', v4: '32.17' },
-  { level: 'Level 4', v0: '32.32', v1: '32.28', v2: '32.29', v3: '32.26', v4: '32.22' },
-  { level: 'Level 5', v0: '32.33', v1: '32.29', v2: '32.30', v3: '32.26', v4: '32.23' },
-  { level: 'Level 6', v0: '32.34', v1: '32.31', v2: '32.31', v3: '32.27', v4: '32.24' },
-  { level: 'Level 7', v0: '32.34', v1: '32.31', v2: '32.31', v3: '32.27', v4: '32.24' },
+export const table7Opacity = [
+  { level: '0', v0: '30.21', v1: '30.36', v2: '30.36', v3: '30.41', v4: '30.40' },
+  { level: '1', v0: '31.65', v1: '31.72', v2: '31.72', v3: '31.79', v4: '31.78' },
+  { level: '2', v0: '32.09', v1: '32.13', v2: '32.13', v3: '32.17', v4: '32.16' },
+  { level: '3', v0: '32.21', v1: '32.24', v2: '32.23', v3: '32.27', v4: '32.25' },
+  { level: '4', v0: '32.24', v1: '32.27', v2: '32.26', v3: '32.29', v4: '32.29' },
+  { level: '5', v0: '32.25', v1: '32.28', v2: '32.26', v3: '32.30', v4: '32.29' },
+  { level: '6', v0: '32.25', v1: '32.28', v2: '32.27', v3: '32.31', v4: '32.30' },
+  { level: '7', v0: '32.25', v1: '32.28', v2: '32.27', v3: '32.31', v4: '32.30' },
 ]
 
-export const table6SpatialWeight = [
-  { val: '0.0', l0: '30.19', l1: '31.71', l2: '32.12', l3: '32.22', l4: '32.25', l5: '32.26', l6: '32.26', l7: '32.27' },
-  { val: '0.1', l0: '30.37', l1: '31.78', l2: '32.16', l3: '32.26', l4: '32.29', l5: '32.30', l6: '32.30', l7: '32.30' },
-  { val: '0.2 (default)', l0: '30.41', l1: '31.79', l2: '32.17', l3: '32.27', l4: '32.29', l5: '32.30', l6: '32.31', l7: '32.31', ours: true },
-  { val: '0.4', l0: '30.37', l1: '31.73', l2: '32.13', l3: '32.24', l4: '32.27', l5: '32.28', l6: '32.29', l7: '32.29' },
-  { val: '0.8', l0: '30.26', l1: '31.68', l2: '32.10', l3: '32.23', l4: '32.27', l5: '32.28', l6: '32.28', l7: '32.28' },
+export const table7Visibility = [
+  { level: '0', v0: '30.31', v1: '30.40', v2: '30.41', v3: '30.20', v4: '29.99' },
+  { level: '1', v0: '31.77', v1: '31.78', v2: '31.79', v3: '31.65', v4: '31.46' },
+  { level: '2', v0: '32.18', v1: '32.17', v2: '32.17', v3: '32.08', v4: '31.99' },
+  { level: '3', v0: '32.27', v1: '32.27', v2: '32.27', v3: '32.22', v4: '32.17' },
+  { level: '4', v0: '32.32', v1: '32.28', v2: '32.29', v3: '32.26', v4: '32.22' },
+  { level: '5', v0: '32.33', v1: '32.29', v2: '32.30', v3: '32.26', v4: '32.23' },
+  { level: '6', v0: '32.34', v1: '32.31', v2: '32.31', v3: '32.27', v4: '32.24' },
+  { level: '7', v0: '32.34', v1: '32.31', v2: '32.31', v3: '32.27', v4: '32.24' },
 ]
 
-export const table7KDWeight = [
-  { val: '0.00', l0: '30.07', l1: '31.47', l2: '31.88', l3: '31.99', l4: '32.02', l5: '32.03', l6: '32.04', l7: '32.04' },
-  { val: '0.25', l0: '30.31', l1: '31.70', l2: '32.09', l3: '32.20', l4: '32.23', l5: '32.24', l6: '32.25', l7: '32.25' },
-  { val: '0.50 (default)', l0: '30.41', l1: '31.79', l2: '32.17', l3: '32.27', l4: '32.29', l5: '32.30', l6: '32.31', l7: '32.31', ours: true },
-  { val: '1.00', l0: '30.40', l1: '31.70', l2: '32.17', l3: '32.27', l4: '32.29', l5: '32.29', l6: '32.30', l7: '32.30' },
-  { val: '2.00', l0: '30.40', l1: '31.77', l2: '32.13', l3: '32.23', l4: '32.25', l5: '32.24', l6: '32.24', l7: '32.24' },
+// Table 8: Effect of spatial-gradient weight lambda_mu (with Avg.)
+export const table8SpatialWeight = [
+  { val: '0.0', l0: '30.19', l1: '31.71', l2: '32.12', l3: '32.22', l4: '32.25', l5: '32.26', l6: '32.26', l7: '32.27', avg: '31.91' },
+  { val: '0.1', l0: '30.37', l1: '31.78', l2: '32.16', l3: '32.26', l4: '32.29', l5: '32.30', l6: '32.30', l7: '32.30', avg: '31.97' },
+  { val: '0.2 (adopted)', l0: '30.41', l1: '31.79', l2: '32.17', l3: '32.27', l4: '32.29', l5: '32.30', l6: '32.31', l7: '32.31', avg: '31.98', ours: true },
+  { val: '0.4', l0: '30.37', l1: '31.73', l2: '32.13', l3: '32.24', l4: '32.27', l5: '32.28', l6: '32.29', l7: '32.29', avg: '31.95' },
+  { val: '0.8', l0: '30.26', l1: '31.68', l2: '32.10', l3: '32.23', l4: '32.27', l5: '32.28', l6: '32.28', l7: '32.28', avg: '31.92' },
 ]
 
-export const table8Morton = [
-  { metric: 'PSNR ↑', setting: 'w/ Morton', l0: '30.39', l1: '31.76', l2: '32.13', l3: '32.23', l4: '32.25', l5: '32.25', l6: '32.26', l7: '32.26' },
-  { metric: 'PSNR ↑', setting: 'w/o Morton', l0: '30.39', l1: '31.76', l2: '32.13', l3: '32.23', l4: '32.25', l5: '32.26', l6: '32.26', l7: '32.26' },
-  { metric: 'Size (MB) ↓', setting: 'w/ Morton', l0: '9.16', l1: '11.79', l2: '15.30', l3: '19.66', l4: '21.72', l5: '24.09', l6: '27.10', l7: '30.67', ours: true },
-  { metric: 'Size (MB) ↓', setting: 'w/o Morton', l0: '9.35', l1: '12.09', l2: '15.76', l3: '20.34', l4: '22.63', l5: '25.29', l6: '28.69', l7: '32.79' },
-  { metric: 'Reduction', setting: '–', l0: '2.0%', l1: '2.5%', l2: '2.9%', l3: '3.3%', l4: '4.0%', l5: '4.7%', l6: '5.5%', l7: '6.5%', ours: true },
+// Table 9: Ablation of distillation weight lambda_kd (with Avg.)
+export const table9KDWeight = [
+  { val: '0.00', l0: '30.07', l1: '31.47', l2: '31.88', l3: '31.99', l4: '32.02', l5: '32.03', l6: '32.04', l7: '32.04', avg: '31.69' },
+  { val: '0.25', l0: '30.31', l1: '31.70', l2: '32.09', l3: '32.20', l4: '32.23', l5: '32.24', l6: '32.25', l7: '32.25', avg: '31.91' },
+  { val: '0.50 (adopted)', l0: '30.41', l1: '31.79', l2: '32.17', l3: '32.27', l4: '32.29', l5: '32.30', l6: '32.31', l7: '32.31', avg: '31.98', ours: true },
+  { val: '1.00', l0: '30.40', l1: '31.70', l2: '32.17', l3: '32.27', l4: '32.29', l5: '32.29', l6: '32.30', l7: '32.30', avg: '31.97' },
+  { val: '2.00', l0: '30.40', l1: '31.77', l2: '32.13', l3: '32.23', l4: '32.25', l5: '32.24', l6: '32.24', l7: '32.24', avg: '31.94' },
 ]
 
-export const table9Vs4DGCPro = [
-  { method: '4DGCPro', tier: 'Low', startup: '1.1', mibf: '0.21', total: '63.0', psnr: '30.68' },
-  { method: '4DGCPro', tier: 'Mid', startup: '2.3', mibf: '0.43', total: '129.0', psnr: '31.14' },
-  { method: '4DGCPro', tier: 'High', startup: '3.4', mibf: '0.64', total: '192.0', psnr: '31.64' },
-  { method: 'Prog4DGS (Ours)', tier: '3D-4DGS', startup: '9.2', mibf: '0.10', total: '30.7', psnr: '32.26', ours: true },
-  { method: 'Prog4DGS (Ours)', tier: 'Ex4DGS', startup: '5.1', mibf: '0.12', total: '34.9', psnr: '32.02', ours: true },
-  { method: 'Prog4DGS (Ours)', tier: 'Real-4DGS', startup: '9.6', mibf: '0.18', total: '53.1', psnr: '32.85', ours: true },
+// Table 10: Ablation of Morton reordering on N3DV (vertical format matching new PDF)
+export const table10Morton = [
+  { level: '0', psnr_w: '30.39', psnr_wo: '30.39', size_w: '9.16', size_wo: '9.35', red: '2.0%' },
+  { level: '1', psnr_w: '31.76', psnr_wo: '31.76', size_w: '11.79', size_wo: '12.09', red: '2.5%' },
+  { level: '2', psnr_w: '32.13', psnr_wo: '32.13', size_w: '15.30', size_wo: '15.76', red: '2.9%' },
+  { level: '3', psnr_w: '32.23', psnr_wo: '32.23', size_w: '19.66', size_wo: '20.34', red: '3.3%' },
+  { level: '4', psnr_w: '32.25', psnr_wo: '32.25', size_w: '21.72', size_wo: '22.63', red: '4.0%' },
+  { level: '5', psnr_w: '32.25', psnr_wo: '32.26', size_w: '24.09', size_wo: '25.29', red: '4.7%' },
+  { level: '6', psnr_w: '32.26', psnr_wo: '32.26', size_w: '27.10', size_wo: '28.69', red: '5.5%' },
+  { level: '7', psnr_w: '32.26', psnr_wo: '32.26', size_w: '30.67', size_wo: '32.79', red: '6.5%', ours: true },
 ]
-
-export const table10Runtime = [
-  {
-    scope: '6-Scene Mean (N3DV, 3D-4DGS)',
-    layering: '867.6 s',
-    distillation: '2995.4 s',
-    compression: '34.2 s (< 1%)',
-    total: '65.0 min',
-  },
-]
-
-export const algorithms = {
-  alg1: `Require: Source Gaussians G, training views C, level count L, base size n_0
-1: Estimate importance scores for dynamic Gaussians from normalized spatial/temporal
-   gradients modulated by visibility, projected radius, and opacity.
-2: Estimate static-Gaussian scores from normalized screen-space gradients with the
-   same rendering-aware factors.
-3: Remove near-zero-score primitives and rank static and dynamic Gaussians separately.
-4: Set cumulative layer sizes n_l = n_0 * b^l, where b = exp((log N - log n_0) / (L - 1)).
-5: Split the ranked lists into incremental layers and merge static/dynamic chunks at each level.
-6: return progressive hierarchy {G_l}_{l=0}^{L-1} and importance scores.`,
-
-  alg2: `Require: Fixed teacher G^T, progressive hierarchy {G_l}_{l=0}^{L-1}, training views C
-1: for each iteration do
-2:     Sample a view-time pair c in C and a progressive level K in {0, ..., L-1}.
-3:     Build the cumulative student representation G^K(t) = Union_{l=0}^K G_l(t).
-4:     Render the student image I^K and the teacher image I^T for the same view and timestamp.
-5:     Update the student hierarchy using L_rec(I^K, I^GT) + lambda_kd * L_rec(I^K, I^T).
-6: end for
-7: return distilled progressive hierarchy.`,
-
-  alg3: `Require: Distilled layers {G_l}_{l=0}^{L-1}, layer-adaptive quantization scheme, SH codebook size K_c
-1: for each layer l = 0, ..., L-1 do
-2:     Apply layer-adaptive quantization: FP16 for the base layer, mixed precision for early
-       enhancement layers, and additional K-means coding for REST SH features in later layers.
-3:     Reorder the quantized Gaussian records in G_l by the Morton order of their normalized 3D centers.
-4:     Serialize the compressed attributes and entropy-code the layer with LZMA.
-5: end for
-6: return compressed progressive bitstream.`,
-}
 
 export const references = [
   'Chen, Y.; Li, M.; Wu, Q.; Lin, W.; Harandi, M.; and Cai, J. 2026. PCGS: Progressive compression of 3D Gaussian splatting. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 40, 3111–3119.',

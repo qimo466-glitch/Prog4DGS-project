@@ -7,18 +7,17 @@ import {
   authors,
   addresses,
   table1N3DV,
-  table2MeetRoom,
-  table3DNeRF,
-  table4LongSeq,
-  table5Radius,
-  table5Opacity,
-  table5Visibility,
-  table6SpatialWeight,
-  table7KDWeight,
-  table8Morton,
-  table9Vs4DGCPro,
-  table10Runtime,
-  algorithms,
+  table2LongSeq,
+  table3MeetRoom,
+  table4DNeRF,
+  table5Vs4DGCPro,
+  table6Runtime,
+  table7Radius,
+  table7Opacity,
+  table7Visibility,
+  table8SpatialWeight,
+  table9KDWeight,
+  table10Morton,
   references,
 } from './data/appendixData.js'
 
@@ -29,8 +28,7 @@ const navLinks = [
   { label: 'A. Setup', href: '#sec-a' },
   { label: 'B. Results', href: '#sec-b' },
   { label: 'C. Ablations', href: '#sec-c' },
-  { label: 'D. Analyses', href: '#sec-d' },
-  { label: 'E. Qualitative', href: '#sec-e' },
+  { label: 'D. Qualitative', href: '#sec-d' },
   { label: 'References', href: '#sec-refs' },
 ]
 </script>
@@ -110,7 +108,7 @@ const navLinks = [
     <div v-if="viewMode === 'pdf'" class="pdf-section">
       <div class="container">
         <div class="pdf-toolbar">
-          <span>Viewing original compiled <code>Appendix.pdf</code>.</span>
+          <span>Viewing original compiled <code>Appendix.pdf</code> (8 pages).</span>
           <div class="pdf-toolbar-btns">
             <a href="./docs/appendix.pdf" target="_blank" rel="noopener">
               <el-button size="small" plain>Open in New Tab</el-button>
@@ -128,19 +126,14 @@ const navLinks = [
       </div>
     </div>
 
-    <!-- Mode 2: Full Formatted Web Appendix -->
+    <!-- Mode 2: Full Formatted Web Appendix (Synced to 8-page PDF) -->
     <main v-else class="container web-content">
       <!-- Intro -->
       <section class="paper-section intro-box">
         <p>
-          This Appendix provides additional implementation and evaluation details for <strong>Prog4DGS</strong>.
-          We first describe the datasets, metrics, preprocessing protocols, and training settings used in the experiments (Section A).
-          We then present extended quantitative results on N3DV, MeetRoom, D-NeRF, and the 40-second long-sequence setting (Section B).
-          We further provide additional ablation studies for spatio-temporal importance-guided layering, stochastic level distillation,
-          and progressive Gaussian layer compression, including the hyper-parameter sensitivity analyses used to determine the default configuration (Section C).
-          We also present per-level decoding latency breakdowns, controlled progressive baseline and 4DGCPro comparisons on N3DV,
-          distillation weight sensitivity, an independent Level-7 teacher comparison, and per-stage conversion runtimes (Section D).
-          The appendix concludes with additional qualitative comparisons (Section E).
+          This appendix provides supplementary implementation details and experimental results for <strong>Prog4DGS</strong>.
+          Specifically, we begin with the experimental setup and extended quantitative results, followed by further ablation
+          studies on each core component and additional qualitative comparisons.
         </p>
       </section>
 
@@ -150,173 +143,236 @@ const navLinks = [
 
         <h3>A.1 Datasets and Metrics</h3>
         <p>
-          <strong>Benchmarks and evaluation splits.</strong> We evaluate Prog4DGS on real-world N3DV and MeetRoom videos and synthetic D-NeRF scenes.
-          On N3DV and MeetRoom, Prog4DGS compresses source representations from 3D-4DGS (Oh et al. 2025), Real-4DGS (Yang et al. 2024),
-          and Ex4DGS (Lee et al. 2024a); on D-NeRF, it uses Real-4DGS as the source. We follow each source method's preprocessing and evaluation
-          split whenever applicable. N3DV uses six 10-second, 300-frame sequences at <code>1352 × 1014</code> resolution with the middle-view camera
-          held out for testing; Ex4DGS uses the same scenes and held-out view under its per-camera setting. MeetRoom uses three 10-second, 300-frame
-          sequences at <code>1280 × 720</code> resolution with the middle viewpoint reserved for testing. D-NeRF follows the official splits on eight
-          <code>800 × 800</code> scenes, with 20 test frames per scene.
+          <strong>Datasets.</strong> We evaluate Prog4DGS on real-world multi-view videos from N3DV (Li et al. 2022b) and
+          MeetRoom (Li et al. 2022a), as well as synthetic dynamic scenes from D-NeRF (Pumarola et al. 2021). N3DV consists
+          of six 10-second, 300-frame sequences at <code>1352 × 1014</code> resolution with the middle-view camera held out
+          for testing. To evaluate long-sequence scalability, we additionally include a 40-second, 1,200-frame
+          <code>flame_salmon</code> sequence under the same resolution and split. MeetRoom provides three 10-second,
+          300-frame sequences at <code>1280 × 720</code> resolution, also reserving the middle viewpoint for testing. D-NeRF
+          comprises eight <code>800 × 800</code> scenes following the official splits, with 20 test frames per scene.
         </p>
         <p>
-          <strong>Long-sequence setting and metrics.</strong> To evaluate long-sequence scalability, we use a 40-second <code>flame_salmon</code>
-          sequence with 1,200 frames at <code>1352 × 1014</code> resolution and the same middle-view test split as N3DV. The source 3D-4DGS model is
-          trained for 20,000 iterations over the full sequence, with densification temporal-gradient threshold <code>5 × 10⁻⁶</code> and temporal scale
-          threshold <code>6.0</code>. Prog4DGS then uses the default hierarchy, distillation, learning-rate schedule, and layer-adaptive quantization
-          settings. We report PSNR, SSIM, LPIPS, model size including decoder side information, and FPS averaged over per-frame render timings.
+          <strong>Metrics.</strong> We report PSNR, SSIM, LPIPS, compressed model size (including decoder side information),
+          and per-frame rendering FPS. Per-level time-to-first-frame decoding latencies are reported as six-scene medians,
+          whereas all other metrics are computed as multi-scene means.
         </p>
 
         <h3>A.2 Implementation Details</h3>
         <p>
-          <strong>Source-model preparation.</strong> 3D-4DGS is trained for 6,000 iterations on N3DV, 8,000 iterations on MeetRoom
-          <code>discussion</code> and <code>vrheadset</code>, and 10,000 iterations on MeetRoom <code>trimming</code>. For Ex4DGS, we use the
-          iteration-40,000 models and convert its native static and explicit motion parameters into the static/dynamic parameterization used by Prog4DGS.
+          <strong>Pretrained 4DGS models.</strong> We apply Prog4DGS to pretrained models trained with 3D-4DGS (Oh et al. 2025),
+          Real-4DGS (Yang et al. 2024), and Ex4DGS (Lee et al. 2024a), following each method's official preprocessing.
+          Specifically, 3D-4DGS is trained for 6,000 iterations on N3DV, 8,000 on MeetRoom, and 20,000 on the 40-second
+          <code>flame_salmon</code> sequence, whereas Real-4DGS follows its official training schedules on N3DV and D-NeRF
+          and runs for 20,000 iterations on MeetRoom. Ex4DGS is trained for 40,000 iterations, with its static and explicit
+          motion parameters converted into the unified representation of Prog4DGS.
         </p>
         <p>
-          <strong>Progressive optimization.</strong> Given a source representation with <em>N</em> Gaussians, Prog4DGS builds <code>L = 8</code>
-          progressive levels with base-layer size <code>n₀ = 0.1N</code>, using spatio-temporal importance-guided layering weights of
-          <code>0.5</code>, <code>0.25</code>, and <code>0.25</code> for coverage (visibility), projected radius, and opacity. Stochastic level
-          distillation optimizes Levels 0–7 with <code>λ_kd = 0.5</code> after an 800-iteration warm-up. The default setting uses 10,000 iterations
-          and batch size 4, except for Real-4DGS on MeetRoom with batch size 1 and D-NeRF with 4,000 iterations and batch size 4. Learning rates are
-          <code>10⁻⁵</code> for position and scaling, <code>2 × 10⁻⁴</code> for features, <code>2 × 10⁻²</code> for opacity, and
-          <code>5 × 10⁻⁴</code> for rotation, with decay rate 0.1 starting at iteration 3,000.
+          <strong>Progressive optimization.</strong> Given a source representation with <em>N</em> Gaussians, Prog4DGS
+          constructs <code>L = 8</code> progressive levels with base-layer size <code>n₀ = 0.1N</code> and layering weights
+          of <code>0.5</code> for visibility, <code>0.25</code> for projected radius, and <code>0.25</code> for opacity.
+          Distillation optimizes Levels 0–7 for 10,000 iterations with batch size 4 by default, enabling
+          <code>λ_kd = 0.5</code> after an 800-iteration warm-up. As the only exceptions, Real-4DGS on MeetRoom uses batch
+          size 1 and D-NeRF runs for 4,000 iterations. Learning rates are set to <code>1 × 10⁻⁵</code> for position and
+          scaling, <code>2 × 10⁻⁴</code> for features, <code>2 × 10⁻²</code> for opacity, and <code>5 × 10⁻⁴</code> for
+          rotation, with a 0.1 decay rate starting at iteration 3,000. All experiments are conducted on a single NVIDIA RTX 3090 GPU.
         </p>
         <p>
-          <strong>Layer-adaptive coding.</strong> Layer-adaptive quantization follows the progressive hierarchy. Level 0 is stored in <code>FP16</code>.
-          Levels 1–3 keep geometry- and motion-related parameters in <code>FP16</code> and quantize opacity and SH appearance features to <code>INT8</code>.
-          Levels 4–7 additionally quantize rotations, scales, and DC SH features to <code>INT8</code>. The remaining SH coefficients are encoded by
-          K-means vector quantization with <code>K_c = 128</code> codewords. The serialized progressive layers are entropy-coded with <code>LZMA</code>.
+          <strong>Layer-adaptive coding.</strong> Quantization precision decreases progressively across the hierarchy, with
+          Level 0 stored entirely in <code>FP16</code>. Levels 1–3 retain geometric and motion parameters in <code>FP16</code>
+          while quantizing opacity and SH coefficients to <code>INT8</code>. Levels 4–7 retain only positions and timestamps
+          in <code>FP16</code>, encode higher-order SH coefficients via K-means vector quantization with
+          <code>K_c = 128</code> codewords, and quantize the remaining attributes to <code>INT8</code>.
         </p>
       </section>
 
       <!-- Section B -->
       <section id="sec-b" class="paper-section">
         <h2>B &nbsp; Additional Quantitative Results</h2>
+
+        <h3>B.1 Main Benchmark Results</h3>
         <p>
-          <strong>Baselines.</strong> Tables 1–4 provide the complete rate–distortion results corresponding to the main paper and organize the
-          evaluation by dataset. For each Prog4DGS stream, we report Level 0, Level 2, and Level 7 as low-, intermediate-, and high-rate decoded
-          models from a single progressive representation.
+          Tables 1–4 report the complete quantitative results on N3DV, MeetRoom, and D-NeRF against dynamic Gaussian rendering,
+          compact 4DGS, and streaming or long-sequence baselines. Across diverse benchmarks and 4DGS baselines, Prog4DGS serves
+          as a backbone-agnostic progressive framework that converts each pretrained model into a single stream, where early
+          levels yield compact representations with faster rendering, whereas the full stream preserves the visual fidelity of
+          the complete model. In addition, Prog4DGS reduces model size by <strong>11.3× to 131.8×</strong> while remaining
+          competitive with existing single-rate compact and streaming baselines. On the longer 40-second <code>flame_salmon</code>
+          sequence, Prog4DGS maintains high reconstruction quality and supports progressive decoding across multiple operating points.
         </p>
 
-        <!-- Table 1 -->
+        <!-- Table 1: N3DV -->
         <div class="table-block">
           <el-table :data="table1N3DV" :row-class-name="rowClassName" size="small" border stripe>
             <el-table-column prop="method" label="Method" min-width="220" fixed />
-            <el-table-column prop="psnr" label="PSNR ↑" align="center" width="95" />
-            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="95" />
-            <el-table-column prop="lpips" label="LPIPS ↓" align="center" width="95" />
-            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="110" />
-            <el-table-column prop="fps" label="FPS ↑" align="center" width="90" />
+            <el-table-column prop="psnr" label="PSNR (dB) ↑" align="center" width="105" />
+            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="90" />
+            <el-table-column prop="lpips" label="LPIPS ↓" align="center" width="90" />
+            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="105" />
+            <el-table-column prop="fps" label="FPS ↑" align="center" width="85" />
           </el-table>
           <p class="caption">
-            <strong>Table 1: Main results on N3DV.</strong> Each Ours group reports Level 0, Level 2, and Level 7 decoded from one progressive stream
-            for the corresponding source representation.
+            <strong>Table 1: Main results on N3DV.</strong> For each “Our” group, the three rows from top to bottom report
+            Levels 0, 2, and 7 decoded from a single progressive stream.
           </p>
         </div>
 
-        <p>
-          <strong>N3DV.</strong> Prog4DGS consistently provides multiple rate–quality operating points from a single progressive stream.
-          The Real-4DGS stream reaches <strong>32.85 dB at 53.1 MB</strong> at Level 7, compared with 32.94 dB and 3,750.0 MB for the source Real-4DGS
-          model. The 3D-4DGS and Ex4DGS streams recover source-level PSNR with 30.7 MB and 34.9 MB at Level 7, while Level 2 already provides
-          intermediate operating points with 32.13 dB and 31.70 dB.
-        </p>
-
-        <!-- Table 2 -->
+        <!-- Table 2: 40-second flame_salmon -->
         <div class="table-block">
-          <el-table :data="table2MeetRoom" :row-class-name="rowClassName" size="small" border stripe>
+          <el-table :data="table2LongSeq" :row-class-name="rowClassName" size="small" border stripe>
             <el-table-column prop="method" label="Method" min-width="220" fixed />
-            <el-table-column prop="psnr" label="PSNR ↑" align="center" width="105" />
-            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="105" />
-            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="120" />
+            <el-table-column prop="psnr" label="PSNR (dB) ↑" align="center" width="105" />
+            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="90" />
+            <el-table-column prop="lpips" label="LPIPS ↓" align="center" width="90" />
+            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="105" />
+            <el-table-column prop="fps" label="FPS ↑" align="center" width="85" />
+          </el-table>
+          <p class="caption">
+            <strong>Table 2: Main results on the 40-second <code>flame_salmon</code> sequence.</strong> Formatting and level
+            ordering follow Table 1.
+          </p>
+        </div>
+
+        <!-- Table 3: MeetRoom -->
+        <div class="table-block">
+          <el-table :data="table3MeetRoom" :row-class-name="rowClassName" size="small" border stripe>
+            <el-table-column prop="method" label="Method" min-width="220" fixed />
+            <el-table-column prop="psnr" label="PSNR (dB) ↑" align="center" width="110" />
+            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="100" />
+            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="115" />
             <el-table-column prop="fps" label="FPS ↑" align="center" width="95" />
           </el-table>
           <p class="caption">
-            <strong>Table 2: Main results on MeetRoom.</strong> Each Ours group reports Level 0, Level 2, and Level 7 decoded from one progressive
-            stream for the corresponding source representation.
+            <strong>Table 3: Main results on MeetRoom.</strong> Formatting and level ordering follow Table 1.
+          </p>
+        </div>
+
+        <!-- Table 4: D-NeRF -->
+        <div class="table-block">
+          <el-table :data="table4DNeRF" :row-class-name="rowClassName" size="small" border stripe>
+            <el-table-column prop="method" label="Method" min-width="220" fixed />
+            <el-table-column prop="psnr" label="PSNR (dB) ↑" align="center" width="105" />
+            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="90" />
+            <el-table-column prop="lpips" label="LPIPS ↓" align="center" width="90" />
+            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="105" />
+            <el-table-column prop="fps" label="FPS ↑" align="center" width="85" />
+          </el-table>
+          <p class="caption">
+            <strong>Table 4: Main results on D-NeRF.</strong> Formatting and level ordering follow Table 1.
+          </p>
+        </div>
+
+        <h3>B.2 Comparison with Progressive Baselines</h3>
+        <p>
+          Fig. 1 compares Prog4DGS on N3DV against two static progressive 3DGS methods adapted to dynamic scenes, GoDe
+          (Di Sario et al. 2025) and PCGS (Chen et al. 2026), using the same pretrained 3D-4DGS models under identical
+          primitive budgets, training schedules, and evaluation splits. Across Levels 0–7, Prog4DGS achieves a superior
+          rate–distortion trade-off, maintaining higher PSNR than GoDe at comparable storage while outperforming PCGS in both
+          quality and compactness. Table 5 further compares Prog4DGS on the same N3DV benchmark against 4DGCPro (Zheng et al. 2026),
+          a representative progressive 4DGS streaming method. Prog4DGS consistently outperforms all operating points of 4DGCPro
+          in both visual fidelity and overall storage efficiency, with a larger startup size as its base layer covers the entire sequence.
+        </p>
+
+        <div class="figure-block narrow-fig">
+          <img :src="'./figures/appendix/app_fig1_progressive_baselines.png'" alt="Figure 1: Rate-distortion comparison against adapted GoDe and PCGS" class="fig-img" />
+          <p class="caption">
+            <strong>Figure 1: Rate–distortion comparison against adapted GoDe and PCGS on N3DV using 3D-4DGS.</strong>
+          </p>
+        </div>
+
+        <!-- Table 5: vs 4DGCPro -->
+        <div class="table-block">
+          <el-table :data="table5Vs4DGCPro" :row-class-name="rowClassName" size="small" border stripe>
+            <el-table-column prop="method" label="Method" min-width="140" />
+            <el-table-column prop="config" label="Config." align="center" min-width="115" />
+            <el-table-column prop="startup" label="Startup (MB)" align="center" width="115" />
+            <el-table-column prop="mbf" label="MB/f" align="center" width="95" />
+            <el-table-column prop="total" label="Total (MB)" align="center" width="110" />
+            <el-table-column prop="psnr" label="PSNR (dB) ↑" align="center" width="110" />
+          </el-table>
+          <p class="caption">
+            <strong>Table 5: Comparison with 4DGCPro on N3DV.</strong> For Prog4DGS, Startup denotes Level 0 and the remaining
+            metrics report Level 7.
+          </p>
+        </div>
+
+        <h3>B.3 Runtime and Latency Analysis</h3>
+        <p>
+          <strong>Offline runtime.</strong> Table 6 reports the per-stage runtime of Prog4DGS on N3DV using 3D-4DGS. The full
+          pipeline averages 65.0 min per scene and is dominated by stochastic level distillation, whereas layer-adaptive
+          compression adds only 0.6 min (0.88%).
+        </p>
+
+        <div class="table-block narrow-table">
+          <el-table :data="table6Runtime" :row-class-name="rowClassName" size="small" border>
+            <el-table-column prop="stage" label="Stage" min-width="150" />
+            <el-table-column prop="runtime" label="Runtime (min)" align="center" width="140" />
+            <el-table-column prop="share" label="Share (%)" align="center" width="120" />
+          </el-table>
+          <p class="caption">
+            <strong>Table 6: Per-stage runtime breakdown on N3DV using 3D-4DGS</strong>, excluding model pretraining.
           </p>
         </div>
 
         <p>
-          <strong>MeetRoom.</strong> Prog4DGS applied to Real-4DGS reaches <strong>28.38 dB and 0.928 SSIM at 93.4 MB</strong>, while the source
-          Real-4DGS model uses 12,310.0 MB. Level 2 already reaches 28.25 dB at 36.0 MB, close to source quality and higher than reported compact
-          baselines in PSNR. For the more compact Ex4DGS source, Prog4DGS still provides a 6.0 MB Level-2 model and a 19.5 MB Level-7 model.
+          <strong>Time-to-first-frame latency.</strong> Under an assumed bandwidth of 100 Mbps, Fig. 2 reports the per-level
+          time-to-first-frame latency of 3D-4DGS on N3DV. Level 0 begins playback in <strong>1,165 ms</strong> and each
+          enhancement layer integrates within <strong>600 ms</strong> with negligible local preparation and rendering overhead,
+          enabling fast startup and responsive progressive refinement.
         </p>
 
-        <!-- Table 3 & Table 4 -->
-        <div class="table-block">
-          <el-table :data="table3DNeRF" :row-class-name="rowClassName" size="small" border stripe>
-            <el-table-column prop="method" label="Method" min-width="220" fixed />
-            <el-table-column prop="psnr" label="PSNR ↑" align="center" width="95" />
-            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="95" />
-            <el-table-column prop="lpips" label="LPIPS ↓" align="center" width="95" />
-            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="110" />
-            <el-table-column prop="fps" label="FPS ↑" align="center" width="90" />
-          </el-table>
+        <div class="figure-block narrow-fig">
+          <img :src="'./figures/appendix/app_fig2_ttff.png'" alt="Figure 2: Time-to-first-frame latency breakdown on N3DV using 3D-4DGS" class="fig-img" />
           <p class="caption">
-            <strong>Table 3: Main results on D-NeRF.</strong> Prog4DGS is applied to the Real-4DGS source representation; Ours rows correspond to
-            Level 0, Level 2, and Level 7 decoded from one stream.
+            <strong>Figure 2: Time-to-first-frame latency breakdown on N3DV using 3D-4DGS.</strong>
           </p>
         </div>
-
-        <div class="table-block">
-          <el-table :data="table4LongSeq" :row-class-name="rowClassName" size="small" border stripe>
-            <el-table-column prop="method" label="Method" min-width="220" fixed />
-            <el-table-column prop="psnr" label="PSNR ↑" align="center" width="95" />
-            <el-table-column prop="ssim" label="SSIM ↑" align="center" width="95" />
-            <el-table-column prop="lpips" label="LPIPS ↓" align="center" width="95" />
-            <el-table-column prop="size" label="Size (MB) ↓" align="center" width="110" />
-            <el-table-column prop="fps" label="FPS ↑" align="center" width="90" />
-          </el-table>
-          <p class="caption">
-            <strong>Table 4: Main results on the 40-second <code>flame_salmon</code> sequence (1,200 frames).</strong> Ours rows correspond to
-            Level 0, Level 2, and Level 7 decoded from one progressive 3D-4DGS stream.
-          </p>
-        </div>
-
-        <p>
-          <strong>D-NeRF and long-sequence results.</strong> On D-NeRF, Level 7 matches the Real-4DGS source (34.09 dB at 8.7 MB vs. 34.08 dB at
-          350.0 MB), while Level 2 achieves 33.39 dB at 3.6 MB and the highest FPS (1,408 FPS). On the 40-second <code>flame_salmon</code> sequence,
-          Level 7 reaches 29.19 dB and 0.121 LPIPS at 128.4 MB compared with 29.00 dB and 2,764.8 MB for the source 3D-4DGS model.
-        </p>
       </section>
 
       <!-- Section C -->
       <section id="sec-c" class="paper-section">
         <h2>C &nbsp; Additional Ablation Studies</h2>
         <p>
-          This section provides finer-grained analyses of the design choices in spatio-temporal importance-guided layering, stochastic level
-          distillation, and progressive Gaussian layer compression. Unless otherwise specified, all ablations follow the N3DV / 3D-4DGS setting.
+          This section supplements the ablation studies in the main paper, with all experiments conducted on N3DV using 3D-4DGS.
         </p>
 
-        <h3>C.1 Spatio-Temporal Importance-Guided Layering</h3>
-        <div class="alg-box">
-          <div class="alg-title">Algorithm 1: Spatio-Temporal Importance-Guided Layering</div>
-          <pre><code>{{ algorithms.alg1 }}</code></pre>
-        </div>
+        <h3>C.1 Importance-Guided Layering</h3>
+        <p>
+          <strong>Hierarchy construction strategy.</strong> Under matched per-level Gaussian budgets, Fig. 3(a) compares
+          Prog4DGS against two baselines built directly on 3D-4DGS, namely <code>Ind. 3D-4DGS</code> optimized separately per
+          level and <code>Seq.3D-4DGS-Frozen</code> trained sequentially by freezing earlier Gaussians and adding new ones up
+          to each budget. Prog4DGS consistently outperforms both baselines across all levels in a single progressive stream,
+          maintaining high early-level quality while matching the complete model at Level 7.
+        </p>
+        <p>
+          <strong>Number of progressive levels.</strong> Fig. 3(b) evaluates our method under varying level counts <em>L</em>.
+          In all cases, PSNR improves steadily across levels and reaches similar final quality, while finer partitions provide
+          denser intermediate operating points. Prog4DGS thus adapts reliably to different granularities without compromising
+          overall fidelity.
+        </p>
 
         <div class="figure-block">
-          <img :src="'./figures/appendix/app_fig1_ablations.png'" alt="Appendix Figure 1: Ablation curves on N3DV" class="fig-img" />
+          <img :src="'./figures/appendix/app_fig3_ablations.png'" alt="Figure 3: Ablation curves on N3DV" class="fig-img" />
           <p class="caption">
-            <strong>Figure 1: Ablation curves on N3DV.</strong> (a) Comparison of hierarchy construction strategies.
-            (b) Ablation of the number of progressive levels <em>L</em>. (c) Layer-wise compression sensitivity, reported as ΔPSNR relative to the
-            all-FP16 reference under high-compression variants applied to different layer groups.
+            <strong>Figure 3: Ablation curves on N3DV.</strong> (a) Comparison of hierarchy construction strategies.
+            (b) Ablation of the number of progressive levels <em>L</em>. (c) Layer-wise compression sensitivity in ΔPSNR
+            relative to all-FP16.
           </p>
         </div>
 
         <p>
-          <strong>Hierarchy construction strategy &amp; number of levels.</strong> Fig. 1(a) shows that Prog4DGS provides a smoother and higher
-          rate–quality trajectory than both independently trained single-rate 3D-4DGS models and sequential frozen progressive training. Fig. 1(b)
-          confirms that <code>L = 8</code> balances rate granularity and reconstruction quality better than <code>L = 4</code> (too coarse) or
-          <code>L = 12, 16</code> (weaker early decodes).
+          <strong>Rendering-aware factor weights.</strong> Table 7 evaluates sensitivity to the projected radius (<code>γ_r</code>),
+          opacity (<code>γ_α</code>), and visibility (<code>β</code>) weights. For projected radius and opacity, setting weights
+          below or above 0.25 reduces overall PSNR. For visibility, increasing <code>β</code> above 0.50 degrades early levels,
+          whereas smaller values lower base-layer PSNR. We therefore adopt <code>(γ_r, γ_α, β) = (0.25, 0.25, 0.50)</code>.
         </p>
 
-        <!-- Table 5 -->
+        <!-- Table 7 -->
         <div class="table-block">
           <el-row :gutter="14">
             <el-col :xs="24" :lg="8" style="margin-bottom: 12px;">
               <div class="subtable-title">Radius γ_r, (γ_α, β) = (0.25, 0.50)</div>
-              <el-table :data="table5Radius" size="small" border>
-                <el-table-column prop="level" label="Level" width="70" />
+              <el-table :data="table7Radius" size="small" border>
+                <el-table-column prop="level" label="Level" width="58" align="center" />
                 <el-table-column prop="v0" label="0.00" align="center" />
                 <el-table-column prop="v1" label="0.10" align="center" />
                 <el-table-column prop="v2" label="0.15" align="center" />
@@ -326,8 +382,8 @@ const navLinks = [
             </el-col>
             <el-col :xs="24" :lg="8" style="margin-bottom: 12px;">
               <div class="subtable-title">Opacity γ_α, (γ_r, β) = (0.25, 0.50)</div>
-              <el-table :data="table5Opacity" size="small" border>
-                <el-table-column prop="level" label="Level" width="70" />
+              <el-table :data="table7Opacity" size="small" border>
+                <el-table-column prop="level" label="Level" width="58" align="center" />
                 <el-table-column prop="v0" label="0.00" align="center" />
                 <el-table-column prop="v1" label="0.10" align="center" />
                 <el-table-column prop="v2" label="0.15" align="center" />
@@ -337,8 +393,8 @@ const navLinks = [
             </el-col>
             <el-col :xs="24" :lg="8" style="margin-bottom: 12px;">
               <div class="subtable-title">Visibility β, (γ_r, γ_α) = (0.25, 0.25)</div>
-              <el-table :data="table5Visibility" size="small" border>
-                <el-table-column prop="level" label="Level" width="70" />
+              <el-table :data="table7Visibility" size="small" border>
+                <el-table-column prop="level" label="Level" width="58" align="center" />
                 <el-table-column prop="v0" label="0.00" align="center" />
                 <el-table-column prop="v1" label="0.25" align="center" />
                 <el-table-column prop="v2" label="0.50*" align="center" />
@@ -348,177 +404,127 @@ const navLinks = [
             </el-col>
           </el-row>
           <p class="caption">
-            <strong>Table 5: Rendering-aware factor weight sensitivity analysis on N3DV (PSNR).</strong> Default configuration
-            <code>(γ_r, γ_α, β) = (0.25, 0.25, 0.50)</code> is marked with <code>*</code>.
+            <strong>Table 7: Sensitivity analysis of rendering-aware factor weights on N3DV in PSNR (dB).</strong> Each group
+            varies one weight with the remaining two fixed; adopted weights are marked with <code>*</code>.
           </p>
         </div>
 
-        <!-- Table 6 -->
+        <p>
+          <strong>Spatial-gradient weight.</strong> We further examine the spatial-gradient weight <code>λ_μ</code> in Table 8.
+          When <code>λ_μ &lt; 0.2</code>, insufficient spatial weighting lowers early-level PSNR. Conversely, values above 0.2
+          favor spatial gradients at the expense of temporal cues, degrading overall quality. We thus set <code>λ_μ = 0.2</code>
+          to obtain the best PSNR across all levels (8-level mean <strong>31.98 dB</strong>).
+        </p>
+
+        <!-- Table 8 -->
         <div class="table-block">
-          <el-table :data="table6SpatialWeight" :row-class-name="rowClassName" size="small" border>
+          <el-table :data="table8SpatialWeight" :row-class-name="rowClassName" size="small" border>
             <el-table-column prop="val" label="λ_μ" min-width="115" fixed />
-            <el-table-column v-for="i in 8" :key="i" :prop="'l' + (i - 1)" :label="'L' + (i - 1)" align="center" />
+            <el-table-column v-for="i in 8" :key="i" :prop="'l' + (i - 1)" :label="String(i - 1)" align="center" />
+            <el-table-column prop="avg" label="Avg." align="center" width="76" />
           </el-table>
           <p class="caption">
-            <strong>Table 6: Spatial-gradient weight sensitivity analysis for importance scoring on N3DV (PSNR).</strong>
-            Columns L0–L7 correspond to decoded levels 0–7.
+            <strong>Table 8: Effect of the spatial-gradient weight <code>λ_μ</code> on N3DV in PSNR (dB).</strong> Columns 0–7
+            denote decoded levels, and Avg. is the 8-level mean.
           </p>
         </div>
 
         <h3>C.2 Stochastic Level Distillation</h3>
-        <div class="alg-box">
-          <div class="alg-title">Algorithm 2: Stochastic Level Distillation</div>
-          <pre><code>{{ algorithms.alg2 }}</code></pre>
-        </div>
+        <p>
+          Table 9 analyzes the effect of the distillation weight <code>λ_kd</code>. Insufficient teacher guidance at weights
+          below 0.50 lowers PSNR across all levels, while larger weights degrade higher-level fidelity since they reduce the
+          relative influence of ground truth. Setting <code>λ_kd = 0.50</code> achieves the best overall PSNR
+          (<strong>31.98 dB</strong> mean) by balancing teacher guidance with ground-truth supervision.
+        </p>
 
+        <!-- Table 9 -->
         <div class="table-block">
-          <el-table :data="table7KDWeight" :row-class-name="rowClassName" size="small" border>
+          <el-table :data="table9KDWeight" :row-class-name="rowClassName" size="small" border>
             <el-table-column prop="val" label="λ_kd" min-width="115" fixed />
-            <el-table-column v-for="i in 8" :key="i" :prop="'l' + (i - 1)" :label="'L' + (i - 1)" align="center" />
+            <el-table-column v-for="i in 8" :key="i" :prop="'l' + (i - 1)" :label="String(i - 1)" align="center" />
+            <el-table-column prop="avg" label="Avg." align="center" width="76" />
           </el-table>
           <p class="caption">
-            <strong>Table 7: KD weight sensitivity analysis in stochastic level distillation on N3DV (PSNR).</strong>
-            <code>λ_kd = 0.50</code> balances teacher-guided rendering consistency with direct ground-truth supervision.
+            <strong>Table 9: Ablation of the distillation weight <code>λ_kd</code> on N3DV, reported in PSNR (dB).</strong>
+            Decoded levels 0–7 and their 8-level mean (Avg.) are listed.
           </p>
         </div>
 
-        <h3>C.3 Progressive Gaussian Layer Compression</h3>
-        <div class="alg-box">
-          <div class="alg-title">Algorithm 3: Progressive Gaussian Layer Compression</div>
-          <pre><code>{{ algorithms.alg3 }}</code></pre>
-        </div>
-
+        <h3>C.3 Progressive Layer Compression</h3>
         <p>
-          <strong>Layer compression sensitivity &amp; Morton reordering.</strong> Fig. 1(c) shows that compressing the base layer introduces
-          persistent error propagation across all subsequent levels, justifying conservative precision for base/early layers and stronger
-          compression for later refinement layers. Table 8 isolates Morton reordering: it preserves PSNR (≤ 0.01 dB variation) while shrinking
-          the cumulative bitstream by 2.0% at Level 0 up to <strong>6.5% at Level 7</strong> (32.79 MB → 30.67 MB).
+          <strong>Layer compression sensitivity.</strong> Fig. 3(c) evaluates layer-wise sensitivity by applying strong
+          compression to different layer groups. Compressing all layers or even the base layer alone causes severe PSNR drops
+          across all levels, since base-layer errors propagate through cumulative decoding. Early enhancement layers show
+          moderate sensitivity, whereas compressing late enhancement layers results in negligible degradation. This decreasing
+          sensitivity across layers directly motivates our layer-dependent compression strategy, which preserves near-FP16 fidelity.
+        </p>
+        <p>
+          <strong>Morton reordering.</strong> Table 10 compares progressive compression with and without Morton reordering.
+          Across all levels, Morton reordering maintains nearly identical PSNR while consistently reducing storage cost (2.0%
+          at Level 0 up to <strong>6.5% at Level 7</strong>), demonstrating that spatial ordering improves lossless coding
+          efficiency by increasing local correlation among serialized primitives.
         </p>
 
-        <div class="table-block">
-          <el-table :data="table8Morton" :row-class-name="rowClassName" size="small" border>
-            <el-table-column prop="metric" label="Metric" width="110" fixed />
-            <el-table-column prop="setting" label="Setting" width="105" />
-            <el-table-column v-for="i in 8" :key="i" :prop="'l' + (i - 1)" :label="'L' + (i - 1)" align="center" />
+        <!-- Table 10 -->
+        <div class="table-block narrow-table">
+          <el-table :data="table10Morton" :row-class-name="rowClassName" size="small" border>
+            <el-table-column prop="level" label="Level" width="70" align="center" />
+            <el-table-column label="PSNR (dB) ↑" align="center">
+              <el-table-column prop="psnr_w" label="w/" align="center" />
+              <el-table-column prop="psnr_wo" label="w/o" align="center" />
+            </el-table-column>
+            <el-table-column label="Size (MB) ↓" align="center">
+              <el-table-column prop="size_w" label="w/" align="center" />
+              <el-table-column prop="size_wo" label="w/o" align="center" />
+            </el-table-column>
+            <el-table-column prop="red" label="Reduction" align="center" width="100" />
           </el-table>
           <p class="caption">
-            <strong>Table 8: Ablation of Morton reordering on N3DV.</strong> Size reduction is computed relative to the setting without Morton reordering.
+            <strong>Table 10: Ablation of Morton reordering on N3DV</strong>, comparing compression with (w/) and without (w/o)
+            reordering. Reduction reports relative storage savings.
           </p>
         </div>
       </section>
 
       <!-- Section D -->
       <section id="sec-d" class="paper-section">
-        <h2>D &nbsp; Additional Empirical Analyses</h2>
+        <h2>D &nbsp; Additional Qualitative Results</h2>
+
+        <h3>D.1 Gaussian Layer Distribution</h3>
         <p>
-          Unless otherwise noted, model sizes, PSNR, LPIPS, and per-stage training times report six-scene N3DV means, while per-level decoding
-          latencies report six-scene medians on a single NVIDIA A10 GPU.
-        </p>
-
-        <h3>D.1 Progressive Decoding Latency Breakdown</h3>
-        <div class="figure-block narrow-fig">
-          <img :src="'./figures/appendix/app_fig2_ttff.png'" alt="Appendix Figure 2: Per-level 100 Mbps TTFF breakdown" class="fig-img" />
-          <p class="caption">
-            <strong>Figure 2: Per-level 100 Mbps TTFF breakdown on 3D-4DGS across Levels 0–7 (N3DV six-scene median)</strong>,
-            separating I/O + LZMA + load, remaining local preparation plus first render, and 100 Mbps transfer. Over a 100 Mbps link, Level 0
-            achieves a <strong>1,165 ms (1.17 s)</strong> TTFF and each subsequent enhancement layer integrates in <strong>under 600 ms</strong>.
-          </p>
-        </div>
-
-        <h3>D.2 Matched Progressive Baselines and 4DGCPro Comparison</h3>
-        <div class="figure-block">
-          <img :src="'./figures/appendix/app_fig3_rd_controls.png'" alt="Appendix Figure 3: Rate-distortion comparisons on N3DV" class="fig-img" />
-          <p class="caption">
-            <strong>Figure 3: Rate–distortion comparisons on N3DV.</strong> (a) Controlled 3D-4DGS comparison across Levels 0–7 under matched
-            checkpoint, budgets, schedule, and split (GoDe-style also shares quantization and entropy coding). (b) Full 300-frame RD comparing
-            Prog4DGS (Level 0, Level 2, and Level 7 across three backbones) against 4DGCPro (Low, Mid, High).
-          </p>
-        </div>
-
-        <p>
-          Under identical 3D-4DGS checkpoints, budgets, schedules, and splits (Fig. 3(a)), Prog4DGS gains <strong>over +1.0 dB</strong> in 8-level mean
-          PSNR over GoDe-style and PCGS-style baselines while remaining <strong>3.55× smaller</strong> than PCGS-style at Level 7. Against 4DGCPro
-          on 300-frame N3DV sequences (Fig. 3(b) and Table 9), Prog4DGS reduces full-sequence storage by <strong>3.6×–6.3×</strong> relative to
-          4DGCPro-High with higher Level-7 PSNR across all three backbones.
-        </p>
-
-        <div class="table-block">
-          <el-table :data="table9Vs4DGCPro" :row-class-name="rowClassName" size="small" border stripe>
-            <el-table-column prop="method" label="Method" min-width="150" />
-            <el-table-column prop="tier" label="Backbone / Tier" align="center" min-width="120" />
-            <el-table-column prop="startup" label="Startup (MiB)" align="center" width="120" />
-            <el-table-column prop="mibf" label="MiB / f ↓" align="center" width="105" />
-            <el-table-column prop="total" label="Total (MiB) ↓" align="center" width="115" />
-            <el-table-column prop="psnr" label="PSNR ↑" align="center" width="100" />
-          </el-table>
-          <p class="caption">
-            <strong>Table 9: Comparison with 4DGCPro on 300-frame N3DV sequences.</strong> Prog4DGS reports global Level-0 Startup and Level-7
-            MiB/f, Total size, and PSNR.
-          </p>
-        </div>
-
-        <h3>D.3 Distillation Sensitivity and Independent Level-7 Teacher Comparison</h3>
-        <div class="figure-block">
-          <img :src="'./figures/appendix/app_fig4_distill_teacher.png'" alt="Appendix Figure 4: Distillation sensitivity and independent Level-7 teacher comparison" class="fig-img" />
-          <p class="caption">
-            <strong>Figure 4: Distillation sensitivity and independent Level-7 teacher comparison across Levels 0–7 on 3D-4DGS.</strong>
-            (a) Sensitivity of 8-level PSNR and LPIPS to λ_kd (pre-compression), peaking at λ_kd = 0.5.
-            (b) Prog4DGS outperforms distillation using an independently trained Level-7 teacher across Levels 1–7 with only a 0.22 dB trade-off at Level 0.
-          </p>
-        </div>
-
-        <h3>D.4 Per-Stage Conversion Runtime</h3>
-        <div class="table-block">
-          <el-table :data="table10Runtime" size="small" border>
-            <el-table-column prop="scope" label="Training Stage" min-width="200" />
-            <el-table-column prop="layering" label="Importance Layering" align="center" />
-            <el-table-column prop="distillation" label="Stochastic Distillation" align="center" />
-            <el-table-column prop="compression" label="Layer Compression" align="center" />
-            <el-table-column prop="total" label="Total Runtime" align="center" />
-          </el-table>
-          <p class="caption">
-            <strong>Table 10: Six-scene mean three-stage conversion runtime on 3D-4DGS across N3DV</strong>, excluding startup and backbone pretraining.
-            Progressive Gaussian Layer Compression takes only 34.2 s (&lt; 1% of total conversion time).
-          </p>
-        </div>
-      </section>
-
-      <!-- Section E -->
-      <section id="sec-e" class="paper-section">
-        <h2>E &nbsp; Additional Qualitative Results</h2>
-        <p>
-          <strong>Static and dynamic allocation.</strong> Fig. 5 illustrates static and dynamic Gaussian allocation on <code>sear_steak</code>.
-          Persistently visible static primitives concentrate in early layers to preserve stable background geometry and appearance, while dynamic
-          primitives with visible motion span multiple enhancement layers to progressively refine motion-dependent appearance.
+          Fig. 4 shows the distribution of static and dynamic Gaussians across layers on <code>sear_steak</code>. In both
+          branches, high-importance primitives concentrate in the base layer to capture primary scene geometry and moving
+          regions, while enhancement layers gradually populate finer textures and details. This layering maintains coherent
+          scene appearance at early levels and progressively improves visual fidelity as layers accumulate.
         </p>
 
         <div class="figure-block">
-          <img :src="'./figures/appendix/app_fig5_static_dynamic.png'" alt="Appendix Figure 5: Static and dynamic Gaussian distributions on sear_steak" class="fig-img" />
+          <img :src="'./figures/appendix/app_fig4_gaussian_dist.png'" alt="Figure 4: Distribution of static and dynamic Gaussians on sear_steak" class="fig-img" />
           <p class="caption">
-            <strong>Figure 5: Static and dynamic Gaussian distributions on <code>sear_steak</code>.</strong> Prog4DGS places high-importance Gaussians
-            in lower layers and reserves detail-refinement Gaussians for higher layers.
+            <strong>Figure 4: Distribution of static and dynamic Gaussians across representative layers on <code>sear_steak</code>.</strong>
           </p>
         </div>
 
+        <h3>D.2 Visual Comparisons</h3>
         <p>
-          <strong>Visual comparisons.</strong> Figs. 6 and 7 present additional qualitative comparisons on synthetic D-NeRF and real-world N3DV /
-          MeetRoom scenes. Early levels preserve dominant scene layout and coarse appearance under matched Gaussian budgets, while higher levels
-          recover sharper textures, thin structures, and local motion details.
+          Figs. 5 and 6 compare Prog4DGS with 4DGS baselines using the same Gaussian budgets across all three benchmarks. At
+          Level 0, Prog4DGS preserves coherent scene structures and reduces blur at a fraction of the storage cost. Higher
+          levels further restore fine details and closely approach ground truth.
         </p>
 
         <div class="figure-block">
-          <img :src="'./figures/appendix/app_fig6_dnerf_qual.png'" alt="Appendix Figure 6: Qualitative comparison on D-NeRF" class="fig-img" />
+          <img :src="'./figures/appendix/app_fig5_dnerf_qual.png'" alt="Figure 5: Qualitative comparison on D-NeRF" class="fig-img" />
           <p class="caption">
-            <strong>Figure 6: Qualitative comparison on D-NeRF.</strong> The Real-4DGS baseline is evaluated under a matched Gaussian budget for
-            comparison with early progressive levels.
+            <strong>Figure 5: Qualitative comparison on D-NeRF.</strong> The Real-4DGS baseline is trained with the same
+            Gaussian budget as Level 0.
           </p>
         </div>
 
         <div class="figure-block">
-          <img :src="'./figures/appendix/app_fig7_n3dv_meetroom_qual.png'" alt="Appendix Figure 7: Qualitative comparison on N3DV and MeetRoom" class="fig-img" />
+          <img :src="'./figures/appendix/app_fig6_n3dv_meetroom_qual.png'" alt="Figure 6: Qualitative comparison on N3DV and MeetRoom" class="fig-img" />
           <p class="caption">
-            <strong>Figure 7: Qualitative comparison on N3DV and MeetRoom.</strong> The 3D-4DGS baseline is evaluated under a matched Gaussian budget
-            for comparison with early progressive levels.
+            <strong>Figure 6: Qualitative comparison on N3DV and MeetRoom.</strong> The 3D-4DGS baseline is trained with the
+            same Gaussian budget as Level 0.
           </p>
         </div>
       </section>
@@ -773,6 +779,12 @@ code {
   margin: 18px 0 22px 0;
 }
 
+.narrow-table {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .subtable-title {
   font-size: 13px;
   font-weight: 600;
@@ -790,7 +802,7 @@ code {
 }
 
 .narrow-fig {
-  max-width: 680px;
+  max-width: 660px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -807,37 +819,6 @@ code {
   line-height: 1.6;
   color: #4b5563;
   text-align: justify;
-}
-
-.alg-box {
-  margin: 16px 0 20px 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #f8fafc;
-}
-
-.alg-title {
-  padding: 9px 14px;
-  background: #e2e8f0;
-  font-weight: 700;
-  font-size: 14px;
-  color: #0f172a;
-}
-
-.alg-box pre {
-  margin: 0;
-  padding: 12px 16px;
-  overflow-x: auto;
-  background: #f8fafc;
-}
-
-.alg-box pre code {
-  background: transparent;
-  padding: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #1e293b;
 }
 
 .ref-list {
