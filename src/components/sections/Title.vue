@@ -36,7 +36,7 @@ const addresses = [
 // 共一和通讯说明
 const con_and_corresponding_author = '*: These authors contributed equally.   †: Corresponding author.'
 
-// 仅保留 Paper / Appendix / Code 三个快速跳转按钮（目前均先空出，准备好后填入 link 并将 disabled 改为 false）
+// 仅保留 Paper / Appendix / Code 三个快速跳转按钮
 const buttons = [
   {
     disabled: true,
@@ -45,9 +45,9 @@ const buttons = [
     component: Document,
   },
   {
-    disabled: true,
+    disabled: false,
     name: 'Appendix',
-    link: './docs/appendix.pdf',
+    link: './appendix.html',
     component: Notebook,
   },
   {

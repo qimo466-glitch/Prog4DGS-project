@@ -23,14 +23,18 @@ export default defineConfig({
       ],
     }),
   ],
-  // Using relative base './' works automatically for both:
-  //   - https://<username>.github.io/<repo-name>/
-  //   - https://<username>.github.io/
-  // If you prefer an explicit path, change to '/<repo-name>/'.
   base: './',
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        appendix: fileURLToPath(new URL('./appendix.html', import.meta.url)),
+      },
+    },
+  },
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
-    }
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
   },
 })
